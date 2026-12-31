@@ -1,0 +1,75 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Little Loaf · Penelope</title><meta name=apple-mobile-web-app-capable content=yes><link rel=icon href=icon.svg><link rel=apple-touch-icon href=icon.png>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#f7cb94;color:#653321;font: bold 17px ui-rounded,'Trebuchet MS',system-ui,sans-serif;user-select:none;overflow:hidden}
+canvas#scene{position:fixed;inset:0;touch-action:none;width:100%;height:100%}
+button,input,select,a{font:inherit;color:inherit;border:2.5px solid #834833;border-radius:20px;background:#fff6d9;padding:10px 14px;cursor:pointer;box-shadow:inset 0 -4px #f4cd99,0 3px #7c422e;touch-action:manipulation;text-decoration:none}button:active{transform:translateY(3px);box-shadow:none}
+header,nav,#work{position:fixed;display:flex;align-items:center;gap:10px}header{top:max(17px,env(safe-area-inset-top));left:4%;right:4%}header button{border-radius:50%;padding:6px;width:54px;height:54px}
+svg{width:100%;height:100%;display:block;overflow:visible}
+#pet{width:auto;border-radius:32px;padding:5px 19px 7px;margin-right:auto;line-height:1.1;max-width:50%;overflow:hidden}#pet b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:21px}#pet small{font-size:16px;color:#de5354;letter-spacing:2px}
+nav{bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,640px);justify-content:space-between;gap:1.4%}
+nav button{flex:1;min-width:0;background:linear-gradient(#fffce9,#ffebc3);padding:5px 0 9px;border-radius:25%;font-weight:900;font-size:clamp(14px,3.6vw,18px);text-shadow:0 1px white}
+nav svg{height:clamp(44px,8vh,69px)}
+dialog,#work{background:#fff6df;border:4px solid #8f5035;box-shadow:inset 0 0 0 4px #ffdcaa,0 6px #63392755;border-radius:30px;text-align:center;padding:22px;color:inherit;width:min(94%,480px);max-height:86dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#52241158;backdrop-filter:blur(3px)}
+h2{margin:4px 24px 16px;color:#a94533;font:900 28px Georgia}p{line-height:1.45;margin:12px 0}dialog button,dialog a{margin:5px 2px 8px;display:inline-block}input,select{width:100%;margin:6px 0;background:white}label{text-align:left;display:block}
+.x{position:absolute;right:9px;top:6px;padding:2px;width:34px;font-size:22px}
+.hot,.chosen{background:#ff947d;box-shadow:inset 0 -4px #eb7058,0 3px #874025;color:#522318}
+#work{display:none;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:12px;flex-direction:column;gap:4px}
+#board{height:min(21dvh,180px);width:100%;touch-action:none}
+#work strong{margin:0 28px}progress{accent-color:#e76b50;width:80%}#msg{font-size:15px}#snap{width:100%;border-radius:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}.grid button{font-size:15px}
+@media(max-width:540px),(max-height:540px){header{gap:5px}header button{width:43px;height:43px;padding:5px}#pet b{font-size:17px}nav{bottom:max(15px,env(safe-area-inset-bottom))}nav button{border-radius:18px}}
+@media(max-height:500px){#work{left:74%;width:48%}nav{width:450px}nav svg{height:32px}}
+
+body,button,input,select,a{font-family:system-ui,sans-serif;font-weight:500}
+button,input,select,a,nav button,header button,#pet,.hot,.chosen{border:1px solid #a58461;box-shadow:0 3px 8px #47260733;background:#fff9eb;border-radius:14px}
+.hot,.chosen{background:#375e50;color:white}
+#pet{padding:8px 20px}#pet b{font: bold 22px Georgia}#pet small{font:500 13px system-ui;color:#446151;letter-spacing:0}
+header button{height:44px;width:44px;padding:9px;border-radius:50%}
+nav{background:#fff9ecfa;box-shadow:0 4px 18px #42241055;border:1px solid #a58461;border-radius:22px;max-width:530px;gap:0;padding:5px}
+nav button{font:500 15px system-ui;padding:6px 0;border:none;box-shadow:none;background:none}
+nav svg{height:34px;margin-bottom:3px}
+nav button:nth-child(2){background:#e1eadb;color:#284734}
+dialog,#work{border:1px solid #a58461;border-radius:20px;box-shadow:0 6px 20px #30170c55;background:#fffbef}
+#work{top:max(10px,env(safe-area-inset-top));bottom:auto;max-height:none;gap:5px;width:min(96%,510px);padding:12px 25px 16px;pointer-events:none}
+#work .x{pointer-events:auto;border-radius:50%;right:6px}
+#chapter{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#446151;font-weight:700}
+#taskTitle{font:bold 24px Georgia}
+#msg{line-height:1.35;font-size:16px}
+#readout{position:fixed;top:calc(100dvh - 88px - env(safe-area-inset-bottom) - env(safe-area-inset-top));width:min(96vw,440px);padding:13px;background:#2e5046;color:white;border-radius:16px;font:600 16px system-ui;font-variant-numeric:tabular-nums;box-shadow:0 5px 14px #3212}
+@media(max-height:520px) and (orientation:landscape){#work{left:24%;top:12%;width:44%}#readout{top:110%;width:100%}}
+@media(max-width:460px){nav button{font-size:14px}#pet{padding:4px 9px}#pet b{font-size:18px}}
+#work.moving{opacity:0} #work{transition:opacity .2s}
+html,body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;width:100%;height:100%;margin:0;-webkit-user-select:none}
+body:not(:has(dialog[open])){touch-action:none}
+#scene{touch-action:none;overscroll-behavior:none;-webkit-touch-callout:none;-webkit-user-select:none}
+#work,#readout{touch-action:none}
+#readout{min-height:50px}
+dialog{overscroll-behavior:contain;touch-action:pan-y}
+
+nav{max-width:442px;border:2px solid #ad7951;padding:6px;background:#fff7e6;box-shadow:inset 0 -4px #ebcca3,0 6px 14px #60330b42}nav button:nth-child(2){border-inline:1px solid #ddbf99;border-radius:0;background:none;color:inherit}nav button{font:700 17px Georgia;display:grid;justify-items:center;gap:2px}
+header{justify-content:center}#pet{margin:0;border-radius:28px;padding:7px 24px}#pet b{font:700 24px Georgia}#pet small{font:600 12px system-ui}
+dialog{padding:24px 18px 18px;max-height:90dvh}dialog::backdrop{background:#3d211765;backdrop-filter:blur(4px)}dialog h2{color:#773b24;margin-bottom:10px}dialog small,.muted{color:#786044;font-size:14px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:14px 0}.menu button{margin:0;min-height:52px;font-size:15px}.wide{grid-column:1/-1}.recipe{padding:4px 3px 11px;font:700 16px Georgia;overflow:hidden}.plate{display:block;width:100%;aspect-ratio:1;background-image:url(food.webp);background-size:400% 400%;border-radius:12px;mix-blend-mode:multiply}.recipe .plate{width:80%;margin:auto}.herofood{width:54%;margin:auto}
+#welcome{border:3px double #b38458;padding:18px 22px 22px;background:linear-gradient(164deg,#fffcef,#fff3dd)}#welcome h2{font-size:30px;margin:4px 0}#welcome canvas{display:block;width:100%;height:min(25dvh,210px);object-fit:contain}#welcome label{font-size:14px;font-weight:650}#welcome select,#welcome input{font-size:16px;padding:9px 11px}#welcome .hot{margin:10px 0 0;width:100%}
+.kicker{color:#466850;font:700 12px system-ui;letter-spacing:2px;text-transform:uppercase} .meter{height:7px;background:#ead8b9;border-radius:9px;overflow:hidden;margin:8px 12px}.meter i{display:block;height:100%;background:#758b62}
+#inks{position:fixed;display:flex;gap:9px;justify-content:center;left:50%;transform:translateX(-50%);bottom:max(92px,calc(88px + env(safe-area-inset-bottom)));padding:5px 10px;background:#fff8e8;border-radius:30px}#inks[hidden]{display:none}#inks button{width:35px;height:35px;border:2px solid #fff;border-radius:50%;padding:0}#inks button.on{outline:2px solid #3b604b}
+@media(max-height:520px) and (orientation:landscape){#inks{left:24%;bottom:4px}}
+</style><link rel=stylesheet href="journal.css?v=81">
+<link rel="stylesheet" href="together.css?v=81"><link rel=stylesheet href="atelier.css?v=81"><canvas id=scene aria-label="Pet your starter or slide her rubber band"></canvas>
+<dialog id=entrance aria-label="Little Loaf"><div class=shopfront><i></i><div class=threshold><button id=enter>Enter the bakery</button></div></div></dialog><header><button id=pet onclick="custom()"><b id=titleName></b><small id=bond></small><small id=phase></small></button></header>
+<button id=invite onclick="picnic()"><span>Picnic</span></button>
+<div id=field hidden>
+<div class=topline>
+<button class=return onclick="goHome()" aria-label="Back to the kitchen">‹ <span>Kitchen</span></button>
+<button id=friend onclick="memories()"><strong id=petname></strong><div id=hearts></div></button>
+<button class=round onclick="capturePicnic()" aria-label="Take a picnic photo"><i class="toy t4"></i></button>
+</div>
+<div id=tip aria-live=polite></div>
+<div id=playdock><div id=cue></div><div id=toys></div></div>
+</div>
+<dialog id=keepsake></dialog>
+<div id=repairBar><b id=repair></b><button onclick="cleaning=false;rag=null;document.body.classList.remove('mending')">Later</button></div><div id=photoBar></div><nav><button onclick="care()" data-i=7>Care</button><button onclick="bake()" data-i=3>Baking</button><button onclick="options()" data-i=6>Options</button></nav>
+<div id=work><button class=x onclick="stopTask()" aria-label="Leave lesson">×</button><small id=chapter></small><strong id=taskTitle></strong><span id=msg></span><div id=readout aria-live=polite></div></div>
+<div id=inks hidden></div><dialog id=welcome></dialog><dialog id=panel></dialog>
+<script src=game.js?v=81></script><script src="together.js?v=81"></script><script src="living.js?v=81"></script><script src="rolls.js?v=81"></script><script src="atelier.js?v=81"></script><script src="journal.js?v=81"></script></html>
