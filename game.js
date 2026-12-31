@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),now=()=>Date.now(),hr=36e5,key='littleLoafV1',ctx=scene.getContext('2d'),bg=new Image;bg.src='kitchen.png'
-let s={name:'Penelope',born:now(),fed:now()-6.6*hr,love:2,band:130,jar:0,flour:0,cover:0,wear:0,decor:0,spot:0,kids:[],extra:1,bakes:[],log:{'We met':now()},clean:now()-5*hr}
+let s={name:'Starter',born:now(),fed:now()-6.6*hr,love:2,band:130,jar:0,flour:0,cover:0,wear:0,decor:0,spot:0,kids:[],extra:1,bakes:[],log:{'We met':now()},clean:now()-5*hr}
 
 const picture=file=>{let a=new Image;a.src=file+'.webp';return a}
 const garden=picture('garden'),bench=picture('bench'),food=picture('food')
@@ -156,7 +156,7 @@ function draw(){
 function btn(t,f,hot=false){return '<button class="'+(hot?'hot':'')+'" onclick="'+f+'">'+t+'</button>'}
 function select(id,label,arr,v){return '<label>'+label+'<select id="'+id+'">'+arr.map((a,i)=>'<option '+(i===v?'selected':'')+'>'+a+'</option>').join('')+'</select></label>'}
 const flour=['All-purpose · cheerful','Whole wheat · cuddly','Rye · lively','Bread flour · sleepy'],spots=['Counter','Cool pantry','Warm nook','Fridge']
-function dress(){let a=age();s.name=$('rename').value.trim()||'Penelope';for(let [k,id] of Object.entries({jar:'shape',cover:'lid',wear:'styleJar',label:'paper',bandColor:'rubber',flour:'diet'}))s[k]=$(id).selectedIndex;resetAge(a);panel.close();pop('Ta-da!')}
+function dress(){let a=age();s.name=$('rename').value.trim()||s.name;for(let [k,id] of Object.entries({jar:'shape',cover:'lid',wear:'styleJar',label:'paper',bandColor:'rubber',flour:'diet'}))s[k]=$(id).selectedIndex;resetAge(a);panel.close();pop('Ta-da!')}
 function inspectPet(){
  let a=age(),scent=a>=24?'Sharp and boozy. A little gray liquid called hooch has formed on top. Time for a refresh.':a>=12?'Sharp and tangy. I’ve fallen back down and need fresh flour and water.':a>=9?'Tangy. The little tide mark shows where I peaked.':a>=6?'Fruity and yeasty. Look at all those bubbles! Take a scoop for dough.':a>=1?'Mildly sour. Bubbles are lifting me up.':'Fresh flour. Give my bubbles a little time.'
  show(state(),'<p>'+spots[s.spot]+' · '+Math.round(100+100*rise())+'% of starting height</p><p>'+(s.spot===3?'My clock is paused for a long nap.':scent)+'</p><p>'+(now()-s.clean>7*hr?'The glass needs a wipe.':'The glass is clean.')+'</p><p>Slide the coral band on the glass to mark my height.</p>'+btn('Lift lid & inspect','inspectLid()')+btn('Move jar','home()')+btn('Kiss goodnight','kiss()')+btn('Feed by weight','feed()',true))}
@@ -427,7 +427,7 @@ function countdown(){
  return 'Peak in '+(minutes>=60?Math.floor(minutes/60)+' h ':'')+minutes%60+' min'
 }
 function adopt(){
- welcome.innerHTML='<div class=kicker>Little Loaf</div><h2>Meet your starter</h2><canvas id=preview width=620 height=420></canvas>'+select('pick','Choose a culture',flour,0)+select('glass','Choose a jar',['Penelope’s swing-top','Round glass','Tall bakery','Vintage glass','Heart-shaped'],0)+'<label>Give your starter a name<input id=given maxlength=16 value="Penelope" autocomplete=off></label>'+btn('Begin our first feeding','begin()',true)
+ welcome.innerHTML='<div class=kicker>Little Loaf</div><h2>Meet your starter</h2><canvas id=preview width=620 height=420></canvas>'+select('pick','Choose a culture',flour,0)+select('glass','Choose a jar',['Classic swing-top','Round glass','Tall bakery','Vintage glass','Heart-shaped'],0)+'<label>Give your starter a name<input id=given maxlength=16 placeholder="Name your starter" required autocomplete=off></label>'+btn('Begin our first feeding','begin()',true)
  const glass=$('glass'),pick=$('pick')
  glass.parentElement.hidden=true
  $('preview').outerHTML='<div class="turntable"><button aria-label="Previous jar" id=prevGlass>‹</button><canvas id=preview width=620 height=420></canvas><button aria-label="Next jar" id=nextGlass>›</button></div><div id=jarTitle aria-live=polite></div>'
