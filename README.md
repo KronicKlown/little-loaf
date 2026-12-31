@@ -2,7 +2,7 @@
 
 A hand-illustrated sourdough companion game. Name a starter, learn to read its rise, take it on a picnic, and bake together.
 
-[Play Little Loaf](https://little-loaf-penelope.vercel.app/)
+[Play Little Loaf](https://little-loaf.vercel.app/)
 
 ## Run locally
 
